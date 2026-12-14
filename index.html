@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>OPERA V3.0 — Intelligence Foundry</title>
+<style>
+:root{--bg:#080d1c;--surface:#10182b;--surface2:#151f35;--line:#24314b;--text:#eef3ff;--muted:#8997b2;--blue:#548cff;--cyan:#42d9e8;--violet:#9874ff;--green:#45c99a;--amber:#f2b765;--radius:16px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:flex}
+.sidebar{width:252px;flex:0 0 252px;background:#0c1425;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px}.brandmark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#254f9d,#7c55e8);font-weight:900;font-size:21px;box-shadow:0 0 28px #477fff40}.brandname{font-weight:850;letter-spacing:.16em;font-size:17px}.brandtag{font-size:9px;color:var(--muted);letter-spacing:.17em;margin-top:4px}.navlabel{font-size:10px;letter-spacing:.16em;color:#65748f;padding:15px 12px 9px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;border-radius:11px;padding:12px 13px;display:flex;align-items:center;gap:12px;text-align:left;color:#9ba9c3;font-size:13px;transition:.18s}.nav button:hover{background:#17233a;color:white}.nav button.active{background:linear-gradient(90deg,#1a3157,#18243c);border-color:#31548b;color:#fff}.navicon{width:18px;text-align:center;color:#7e9edb;font-size:16px}.sidebottom{margin-top:auto;background:#121e33;border:1px solid var(--line);padding:14px;border-radius:13px}.sidebottom small{color:var(--muted);font-size:9px;letter-spacing:.13em}.statusline{display:flex;align-items:center;gap:8px;margin:10px 0 5px;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #45c99a80}.sidebottom p{font-size:10px;color:var(--amber);margin:0}
+.main{min-width:0;flex:1;padding:27px clamp(18px,3vw,44px) 50px;max-width:1800px;margin:0 auto;width:100%}.mobilebar{display:none;align-items:center;justify-content:space-between;margin-bottom:22px}.hamb{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px}.topline{font-size:10px;color:var(--muted);letter-spacing:.15em;margin-bottom:22px}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:28px}.pagehead h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;margin:0 0 9px}.pagehead p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.primary{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(120deg,#3978e9,#7956e8);font-weight:650;font-size:12px;box-shadow:0 8px 25px #4a75e82b}.primary:hover{filter:brightness(1.12)}.ghost{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:11px;color:#c8d5ec}.grid{display:grid;gap:15px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:31px}.card{background:linear-gradient(145deg,#121c30,#10182a);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.metric small,.eyebrow{font-size:9px;letter-spacing:.14em;color:var(--muted)}.metric strong{display:block;font-size:27px;margin:13px 0 5px;letter-spacing:-.04em}.metric span{font-size:10px;color:var(--muted)}.blue{color:var(--blue)}.cyan{color:var(--cyan)}.violet{color:var(--violet)}.green{color:var(--green)}.amber{color:var(--amber)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}.sectionhead h2{font-size:18px;margin:0;letter-spacing:-.02em}.linkish{border:0;background:none;color:var(--cyan);font-size:10px;letter-spacing:.1em}.projects{grid-template-columns:repeat(3,minmax(0,1fr))}.project{position:relative;cursor:pointer;transition:.2s}.project:hover{transform:translateY(-3px);border-color:#47649a}.projecticon{width:42px;height:42px;border-radius:12px;background:#1c2c4b;display:grid;place-items:center;font-size:19px;margin-bottom:18px;color:var(--cyan)}.project h3{font-size:14px;margin:0 0 7px}.project p{font-size:11px;color:var(--muted);margin:0 0 17px}.tag{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.08em;color:var(--cyan);background:#1c3b4a70;border:1px solid #27566a;border-radius:30px;padding:5px 8px}.lower{grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr)}.events{margin-top:12px}.event{display:grid;grid-template-columns:10px 110px 1fr auto;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #202c42;font-size:11px}.event:last-child{border:0}.event .eventname{font-weight:650}.event .desc{color:var(--muted)}.event .state{font-size:9px;color:var(--amber)}.teamrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #202c42}.teamrow:last-child{border:0}.avatar{width:30px;height:30px;border-radius:9px;background:#1c2b49;display:grid;place-items:center;font-size:11px;font-weight:800}.teamrow b{display:block;font-size:11px}.teamrow small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.view{display:none}.view.active{display:block}.hidden{display:none!important}.teamgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.agent{display:flex;gap:14px;align-items:flex-start}.agent .avatar{width:42px;height:42px;flex:none}.agent h3{font-size:14px;margin:2px 0 6px}.agent p{font-size:11px;color:var(--muted);line-height:1.55;margin:0 0 12px}.agent small{color:#8fa3c4;font-size:9px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-height:560px}.editor,.preview{background:#0e1728;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.panehead{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line);font-size:11px}.panehead small{color:var(--muted)}.editor textarea{flex:1;min-height:470px;width:100%;resize:vertical;background:#0b1322;color:#b9d5ff;border:0;outline:0;padding:18px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.preview iframe{width:100%;flex:1;min-height:470px;background:white;border:0}.workspaceactions{display:flex;gap:8px}.mobiletabs{display:none}
+.intelgrid{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}.network{min-height:360px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#18284a 0,#101a2d 55%,#0e1728 100%)}.network:before,.network:after{content:"";position:absolute;border:1px solid #36558a70;border-radius:50%;width:240px;height:240px}.network:after{width:340px;height:340px;border-color:#2b477050}.core{z-index:2;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3776ed,#192d59 72%);border:2px solid #69c9ff;box-shadow:0 0 40px #3979ed80;font-weight:900}.node{position:absolute;z-index:3;padding:9px 11px;background:#1b2b49;border:1px solid #385889;border-radius:10px;font-size:10px;box-shadow:0 8px 20px #0005}.node:nth-of-type(2){top:35px;left:calc(50% - 48px)}.node:nth-of-type(3){top:115px;right:10%}.node:nth-of-type(4){bottom:55px;right:17%}.node:nth-of-type(5){bottom:55px;left:17%}.node:nth-of-type(6){top:115px;left:10%}.timeline{display:grid;gap:0}.timelineitem{display:grid;grid-template-columns:12px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #202c42}.timelineitem:last-child{border:0}.timelineitem .pin{width:8px;height:8px;background:var(--violet);border-radius:50%;margin-top:4px}.timelineitem b{font-size:11px}.timelineitem p{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.5}.demoalert{background:#33291c;border:1px solid #72552d;color:#f2c27f;padding:10px 12px;border-radius:10px;font-size:10px;line-height:1.5;margin-bottom:13px}
+.settings{display:grid;gap:12px;max-width:700px}.setting{display:flex;align-items:center;justify-content:space-between;gap:20px}.setting p{font-size:11px;color:var(--muted);margin:6px 0 0}.toggle{width:44px;height:25px;border:0;border-radius:20px;background:#34425b;padding:3px;flex:none}.toggle:after{content:"";display:block;width:19px;height:19px;background:white;border-radius:50%;transition:.2s}.toggle.on{background:#3b77d9}.toggle.on:after{transform:translateX(19px)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1b2a45;border:1px solid #47628d;padding:11px 16px;border-radius:10px;font-size:11px;transition:.25s;z-index:90}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#14274b 0,#080d1c 58%);display:grid;place-items:center;overflow:hidden;transition:opacity .35s,visibility .35s}.splash.off{opacity:0;visibility:hidden;pointer-events:none}.splashinner{text-align:center;position:relative}.splashlabel{font-size:10px;letter-spacing:.25em;color:var(--cyan)}.splashlogo{font-size:clamp(42px,8vw,72px);font-weight:900;letter-spacing:.2em;margin:24px 0 8px;opacity:0;animation:reveal .65s .85s forwards}.splashsub{font-size:12px;color:#9aabc9;opacity:0;animation:reveal .5s 1.15s forwards}.orb{width:90px;height:90px;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 35% 30%,#79eaff,#3775e8 45%,#4b2ca4 80%);box-shadow:0 0 24px #4b88ff,0 0 70px #694dff80;animation:awaken .9s ease-out both}.orbit{position:absolute;width:190px;height:190px;border:1px solid #5c9dff60;border-radius:50%;top:-50px;left:50%;transform:translateX(-50%);animation:spin 2.2s linear infinite}.skip{position:absolute;right:22px;bottom:22px;border:1px solid #3b4f70;background:#101a2b99;border-radius:30px;padding:9px 14px;font-size:10px;color:#c4d2e9}
+@keyframes awaken{0%{transform:scale(.2);opacity:0;filter:blur(12px)}65%{transform:scale(1.13);opacity:1;filter:blur(0)}100%{transform:scale(1)}}@keyframes reveal{to{opacity:1;transform:translateY(0)}}@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.projects .project:last-child{display:none}.lower,.intelgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.sidebar{position:fixed;left:-270px;top:0;bottom:0;transition:left .22s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.mobilebar{display:flex}.main{padding:17px 15px 38px}.topline{display:none}.pagehead{margin-bottom:20px}.pagehead p{font-size:11px}.pagehead .primary{padding:10px 12px;font-size:10px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:23px}.projects{grid-template-columns:1fr}.projects .project:last-child{display:block}.lower{grid-template-columns:1fr}.event{grid-template-columns:9px 86px 1fr;gap:8px}.event .state{display:none}.teamgrid{grid-template-columns:1fr}.workspace{grid-template-columns:1fr;min-height:0}.workspace .editor,.workspace .preview{display:none}.workspace.show-editor .editor,.workspace.show-preview .preview{display:flex}.mobiletabs{display:flex;gap:7px;margin-bottom:10px}.mobiletabs button{flex:1}.workspace .editor textarea,.workspace .preview iframe{min-height:420px}.pagehead{align-items:center}.pagehead p{max-width:390px}.node{font-size:9px;padding:7px}.network{min-height:330px}.network:after{width:285px;height:285px}.network:before{width:205px;height:205px}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-label="Opera introduction">
+ <div class="splashinner"><div class="splashlabel">THE INTELLIGENCE FOUNDRY</div><div style="position:relative;width:100px;margin:24px auto 0"><div class="orb"></div><div class="orbit"></div></div><div class="splashlogo">OPERA</div><div class="splashsub">Five intelligences. One engineering command.</div></div>
+ <button class="skip" id="skipSplash">Skip intro ↗</button>
+</div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">O</div><div><div class="brandname">OPERA</div><div class="brandtag">INTELLIGENCE FOUNDRY</div></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="overview"><span class="navicon">◈</span>Overview</button>
+  <button data-view="team"><span class="navicon">✳</span>AI Team</button>
+  <button data-view="projects"><span class="navicon">▣</span>Projects</button>
+  <button data-view="workspace"><span class="navicon">⌘</span>Workspace</button>
+  <button data-view="intelligence"><span class="navicon">◎</span>Intelligence Room</button>
+  <button data-view="memory"><span class="navicon">◇</span>Memory</button>
+  <button data-view="settings"><span class="navicon">⚙</span>Settings</button>
+ </nav>
+ <div class="sidebottom"><small>CORE CONNECTION</small><div class="statusline"><span class="dot"></span><b>Backend configured</b></div><p>Live inference not yet verified</p></div>
+</aside>
+<main class="main">
+ <div class="mobilebar"><button class="hamb" id="menuBtn">☰</button><div class="brandname">OPERA</div><span class="eyebrow">V3.0</span></div>
+ <div class="topline">OPERA CORE &nbsp; / &nbsp; <span id="crumb">OVERVIEW</span></div>
+ <section class="view active" id="overview">
+  <header class="pagehead"><div><h1>Good evening. Let's build.</h1><p>Your engineering team is assembled. Choose a project or start a new task.</p></div><button class="primary" data-action="new-project">＋ New project</button></header>
+  <div class="grid metrics">
+   <div class="card metric"><small>ACTIVE PROJECTS</small><strong class="blue">03</strong><span>Across your workspace</span></div>
+   <div class="card metric"><small>AI TEAM</small><strong class="violet">05</strong><span>Master + four specialists</span></div>
+   <div class="card metric"><small>TASKS THIS WEEK</small><strong class="cyan">12</strong><span>Illustrative workspace activity</span></div>
+   <div class="card metric"><small>SYSTEM STATUS</small><strong class="green" style="font-size:21px">READY</strong><span>Backend configured · inference pending test</span></div>
+  </div>
+  <div class="sectionhead"><h2>Recent projects</h2><button class="linkish" data-goto="projects">VIEW ALL →</button></div>
+  <div class="grid projects" id="projectCards">
+   <article class="card project" data-project="OPERA V3.0"><div class="projecticon">◈</div><h3>OPERA V3.0</h3><p>AI engineering command centre</p><span class="tag">● IN PROGRESS</span></article>
+   <article class="card project" data-project="STELLAR AI"><div class="projecticon violet">✦</div><h3>STELLAR AI</h3><p>General-purpose AI assistant</p><span class="tag" style="color:var(--violet)">● ACTIVE</span></article>
+   <article class="card project" data-project="CORTEX"><div class="projecticon blue">C</div><h3>CORTEX</h3><p>Educational learning assistant</p><span class="tag">● PLANNING</span></article>
+  </div>
+  <div class="sectionhead"><h2>Intelligence Room</h2><button class="linkish" data-goto="intelligence">OPEN ROOM →</button></div>
+  <div class="grid lower">
+   <div class="card"><div class="eyebrow">RECENT ACTIVITY · DEMO</div><div class="events" id="overviewEvents"></div></div>
+   <div class="card"><div class="sectionhead" style="margin:0 0 8px"><h2 style="font-size:15px">Your AI team</h2><button class="linkish" data-goto="team">VIEW →</button></div><div id="miniTeam"></div></div>
+  </div>
+ </section>
+ <section class="view" id="team">
+  <header class="pagehead"><div><h1>AI Team</h1><p>Five distinct roles. One coordinated engineering system.</p></div></header>
+  <div class="demoalert">ROLE CONFIGURATION ONLY — the model assignments and duties are defined, but live specialist inference has not yet been verified.</div>
+  <div class="grid teamgrid" id="teamGrid"></div>
+ </section>
+ <section class="view" id="projects">
+  <header class="pagehead"><div><h1>Projects</h1><p>Your active builds and engineering experiments.</p></div><button class="primary" data-action="new-project">＋ New project</button></header>
+  <div class="grid projects" id="allProjects"></div>
+ </section>
+ <section class="view" id="workspace">
+  <header class="pagehead"><div><h1>Workspace</h1><p>Prototype editor with a live browser preview. This is local demo content.</p></div><div class="workspaceactions"><button class="ghost" id="resetCode">Reset</button><button class="primary" id="runCode">▶ Run preview</button></div></header>
+  <div class="mobiletabs"><button class="ghost" data-pane="editor">Code editor</button><button class="ghost" data-pane="preview">Live preview</button></div>
+  <div class="workspace show-editor" id="workspacePanes">
+   <div class="editor"><div class="panehead"><b>index.html</b><small>HTML · editable</small></div><textarea id="codeEditor" spellcheck="false" aria-label="HTML code editor"></textarea></div>
+   <div class="preview"><div class="panehead"><b>Browser preview</b><small>LOCAL SANDBOX</small></div><iframe id="previewFrame" title="HTML preview" sandbox="allow-scripts"></iframe></div>
+  </div>
+ </section>
+ <section class="view" id="intelligence">
+  <header class="pagehead"><div><h1>Intelligence Room</h1><p>Observe task routing, agent roles and handoffs — without exposing private chain-of-thought.</p></div><button class="ghost" id="replayDemo">↻ Replay demo</button></header>
+  <div class="demoalert">DEMO MODE — all events below are illustrative UI data, not live agent calls or real execution.</div>
+  <div class="grid intelgrid">
+   <div class="card"><div class="eyebrow">ORCHESTRATION TOPOLOGY</div><div class="network"><div class="core">OPERA</div><div class="node">Master AI</div><div class="node">Architect</div><div class="node">Frontend</div><div class="node">Backend</div><div class="node">Quality</div></div></div>
+   <div class="card"><div class="eyebrow">TASK LIFECYCLE · DEMO</div><div class="timeline" id="timeline"></div></div>
+  </div>
+ </section>
+ <section class="view" id="memory">
+  <header class="pagehead"><div><h1>Memory</h1><p>Project knowledge and durable context for future orchestration.</p></div></header>
+  <div class="demoalert">NOT CONNECTED YET — persistent project memory and specialist memory are planned capabilities. Nothing on this screen is being saved to the backend.</div>
+  <div class="grid teamgrid"><div class="card"><div class="eyebrow">PROJECT KNOWLEDGE</div><h3>Shared project context</h3><p style="color:var(--muted);font-size:12px;line-height:1.7">Future home for project requirements, architecture decisions, accepted constraints and verified deliverables.</p><span class="tag">PLANNED</span></div><div class="card"><div class="eyebrow">SPECIALIST CONTEXT</div><h3>Role-specific memory</h3><p style="color:var(--muted);font-size:12px;line-height:1.7">Future isolated context for Architect, Frontend, Backend and Quality — with explicit boundaries and review controls.</p><span class="tag">PLANNED</span></div></div>
+ </section>
+ <section class="view" id="settings">
+  <header class="pagehead"><div><h1>Settings</h1><p>Control the introduction and motion preferences.</p></div></header>
+  <div class="settings">
+   <div class="card setting"><div><b style="font-size:13px">Show splash on launch</b><p>Play the short OPERA entrance on future visits. Never longer than 3 seconds.</p></div><button class="toggle on" id="splashToggle" aria-label="Toggle splash"></button></div>
+   <div class="card setting"><div><b style="font-size:13px">Reduced motion</b><p>Respect your device preference and minimise interface animation.</p></div><button class="toggle" id="motionToggle" aria-label="Toggle reduced motion"></button></div>
+   <div class="card"><div class="eyebrow">PROTOTYPE BOUNDARIES</div><p style="color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:0">This prototype does not call Opera Core, Groq or Cloudflare Workers AI. No API secrets are stored in this page. Backend integration should be added only after the UI and individual endpoints are tested.</p></div>
+  </div>
+ </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const roles=[
+ {key:"M",name:"Master AI",model:"Groq · openai/gpt-oss-120b",job:"Technical director and orchestrator. Classifies requests, proposes plans, assigns work, defines acceptance criteria and reviews evidence.",color:"violet"},
+ {key:"A",name:"Architect AI",model:"Cloudflare Workers AI · gpt-oss-120b",job:"Designs system structure, interfaces, data flow, constraints and implementation plans.",color:"blue"},
+ {key:"F",name:"Frontend AI",model:"Cloudflare Workers AI · Gemma 4 26B A4B",job:"Builds user interfaces, responsive layouts, interactions, accessibility and frontend integration.",color:"cyan"},
+ {key:"B",name:"Backend AI",model:"Cloudflare Workers AI · Qwen 3.8 27B",job:"Handles APIs, data models, server logic, authentication boundaries and integrations.",color:"green"},
+ {key:"Q",name:"Quality AI",model:"Cloudflare Workers AI · GLM 4.7 Flash",job:"Reviews deliverables, checks requirements, identifies defects and asks for evidence before marking work complete.",color:"amber"}
+];
+const sampleEvents=[
+ ["Master AI","Task received and classified","Planning"],
+ ["Architect AI","Architecture proposal prepared","Demo"],
+ ["Frontend AI","Interface work queued","Demo"],
+ ["Backend AI","API contract work queued","Demo"],
+ ["Quality AI","Acceptance checks pending","Waiting"]
+];
+const projects=[["OPERA V3.0","AI engineering command centre","IN PROGRESS","◈"],["STELLAR AI","General-purpose AI assistant","ACTIVE","✦"],["CORTEX","Educational learning assistant","PLANNING","C"]];
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));$("#crumb").textContent=id.toUpperCase();$("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showView(b.dataset.view)});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)showView(g.dataset.goto);const p=e.target.closest("[data-project]");if(p){showView("workspace");toast("Opened "+p.dataset.project+" in the prototype workspace");}const a=e.target.closest('[data-action="new-project"]');if(a){const name=prompt("Name your project");if(name&&name.trim())toast("Project “"+name.trim()+"” created in this local demo");}});
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+function roleCard(r){return `<article class="card agent"><div class="avatar ${r.color}">${r.key}</div><div><h3>${r.name}</h3><p>${r.job}</p><small>${r.model}</small><div style="margin-top:11px"><span class="tag">ROLE CONFIGURED · INFERENCE UNVERIFIED</span></div></div></article>`}
+$("#teamGrid").innerHTML=roles.map(roleCard).join("");
+$("#miniTeam").innerHTML=roles.map(r=>`<div class="teamrow"><div class="avatar ${r.color}">${r.key}</div><div><b>${r.name}</b><small>${r.model}</small></div></div>`).join("");
+function eventMarkup(e){return `<div class="event"><span class="dot" style="background:${e[2]==="Waiting"?"var(--amber)":"var(--violet)"}"></span><span class="eventname">${e[0]}</span><span class="desc">${e[1]}</span><span class="state">${e[2]}</span></div>`}
+$("#overviewEvents").innerHTML=sampleEvents.map(eventMarkup).join("");
+$("#timeline").innerHTML=sampleEvents.map((e,i)=>`<div class="timelineitem"><span class="pin" style="background:${i===4?"var(--amber)":"var(--violet)"}"></span><div><b>${e[0]} · ${e[2]}</b><p>${e[1]}</p></div></div>`).join("");
+$("#allProjects").innerHTML=projects.map(p=>`<article class="card project" data-project="${p[0]}"><div class="projecticon">${p[3]}</div><h3>${p[0]}</h3><p>${p[1]}</p><span class="tag">${p[2]}</span></article>`).join("");
+const starter=`<!doctype html>
+<html>
+<head>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f7fc;color:#17233b;padding:36px}
+main{max-width:560px;margin:8vh auto;background:white;padding:32px;border-radius:18px;box-shadow:0 14px 45px #1c31551a}
+h1{color:#245bd1}button{background:#245bd1;color:white;border:0;border-radius:9px;padding:11px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Hello from Opera.</h1>
+<p>This is your local preview sandbox. Edit the HTML, then run it again.</p>
+<button onclick="document.querySelector('p').textContent='Your preview is interactive.'">Test interaction</button>
+</main>
+</body>
+</html>`;
+$("#codeEditor").value=starter;
+function runPreview(){const src=$("#codeEditor").value;$("#previewFrame").srcdoc=src;toast("Preview refreshed");}
+$("#runCode").onclick=runPreview;$("#resetCode").onclick=()=>{$("#codeEditor").value=starter;runPreview()};
+document.querySelectorAll("[data-pane]").forEach(b=>b.onclick=()=>{$("#workspacePanes").classList.remove("show-editor","show-preview");$("#workspacePanes").classList.add(b.dataset.pane==="editor"?"show-editor":"show-preview")});
+runPreview();
+function endSplash(){const s=$("#splash");if(s.classList.contains("off"))return;s.classList.add("off");}
+$("#skipSplash").onclick=endSplash;
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const savedSplash=localStorage.getItem("operaSplash")!=="off";
+if(!savedSplash||reduced)endSplash();else setTimeout(endSplash,2200);
+const st=$("#splashToggle");st.classList.toggle("on",savedSplash);st.onclick=()=>{const on=!st.classList.contains("on");st.classList.toggle("on",on);localStorage.setItem("operaSplash",on?"on":"off");toast("Splash preference saved on this device")};
+const mt=$("#motionToggle");mt.classList.toggle("on",reduced);mt.onclick=()=>{const on=!mt.classList.contains("on");mt.classList.toggle("on",on);document.documentElement.style.setProperty("--motion",on?"0":"1");toast("Device-level reduced motion is respected; reload to apply system preference")};
+$("#replayDemo").onclick=()=>{showView("intelligence");$("#timeline").innerHTML="";sampleEvents.forEach((e,i)=>setTimeout(()=>{const d=document.createElement("div");d.className="timelineitem";d.innerHTML=`<span class="pin"></span><div><b>${e[0]} · ${e[2]}</b><p>${e[1]}</p></div>`;$("#timeline").appendChild(d)},i*280));};
+</script>
+</body>
+</html>
